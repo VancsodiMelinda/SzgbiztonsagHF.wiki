@@ -1,1 +1,1 @@
-Page for the fional phase.
+Page for the final phase.

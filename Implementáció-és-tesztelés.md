@@ -1,1 +1,0 @@
-Page for the final phase.

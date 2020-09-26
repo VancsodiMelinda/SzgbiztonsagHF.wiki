@@ -1,3 +1,3 @@
-Követelmények
-Architektúra tervek
-Tesztelési terv
+# Követelmények
+# Architektúra tervek
+# Tesztelési terv

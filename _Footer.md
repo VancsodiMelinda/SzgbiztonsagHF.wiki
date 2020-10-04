@@ -16,7 +16,7 @@
 
  [Sample rate](Sample-rate)		
 
-# Implementation and other phases	
- [Analysis and diagnostics](Analysis-and-diagnostics)		
+# Testing and Implementation	
+ [Server side test](Server side test)		
 
- [Troubleshooting](Troubleshooting)
+ [Client side test](Client side test)

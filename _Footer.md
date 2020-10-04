@@ -17,6 +17,6 @@
  [Sample rate](Sample-rate)		
 
 # Testing and Implementation	
- [Server side test](Server side test)		
+ [Server side test](Server-side-test)		
 
- [Client side test](Client side test)
+ [Client side test](Client-side-test)

@@ -1,5 +1,3 @@
-# Overview	
-
 # Tervezés
 ## 1. Bevezetés
 A feladat egy olyan online áruház alkalmazás készítése, melyben egyedi formátumú CIFF képekből álló CAFF formátumú animált képeket lehet vásárolni, és mely eleget tesz egy biztonságkritikus szoftver követelményeinek. Ennek biztosításához szükség van az alkalmazás tervezésének, fejlesztésének és tesztelési folyamatának a megtervezéséhez, melynek során a funkcionális követelményeken túl hangsúlyt kell fektetni a biztonsági követelményekre is. Ennek érdekében Threat, Risk, Vulnerability analízist hajtottunk végre, melynek során azonosítottuk a rendszert és annak környezetét, a biztonsági követelményeket (CIA + AAA), elvégeztük a veszélyek felmérését (threat assessment), és a védekezési mechanizmusok felírását. Ezt követően elkészítettük az architektúra tervét, megjelölve a használni kívánt technológiákat, valamint az alkalmazás biztonságának ellenőrzésére és javítására a tesztelési tervet.
@@ -11,9 +9,9 @@ A megvalósítás során használni kívánt technológiák:
 
 ## 2. Követelmények
 ### 2.1. Funkcionális követelmények
-A rendszer használatához előzetes regisztráció/bejelentkezés szükséges. Jogosultságok szempontjából megkülönböztetjük a felhasználókat és az adminisztrátor(oka)t.
-Jogosultságok tekintetében a felhasználónak lehetősége nyílik fájl(ok) feltöltésére, letöltésére, keresésére, megjegyzés írására és törlésére, míg az adminisztrátor fájlokat, megjegyzéseket, és felhasználókat törölhet, az utóbbin módosíthat egyúttal.
-A feltöltött fájlok feldolgozása és megjelenítése természetesen a rendszer alapvető feladatai közé tartoznak. A szerver oldali követelmények a CAFF formátumú fájlok feldolgozása, illetve ezen fájlokból előnézet generálása a webshopban való megjelenítéshez.
+A rendszer használatához előzetes regisztráció/bejelentkezés szükséges. Jogosultságok szempontjából megkülönböztetjük a felhasználókat és az adminisztrátor(oka)t. <br />
+Jogosultságok tekintetében a felhasználónak lehetősége nyílik fájl(ok) feltöltésére, letöltésére, keresésére, megjegyzés írására és törlésére, míg az adminisztrátor fájlokat, megjegyzéseket, és felhasználókat törölhet, az utóbbin módosíthat egyúttal. <br />
+A feltöltött fájlok feldolgozása és megjelenítése természetesen a rendszer alapvető feladatai közé tartoznak. A szerver oldali követelmények a CAFF formátumú fájlok feldolgozása, illetve ezen fájlokból előnézet generálása a webshopban való megjelenítéshez. <br />
 Az alábbi ábrán láthatóak az egyes aktorok a hozzájuk tartozó felhasználási szcenáriókkal:
 
 TODOD: felhasználási szcenáriók diagram
@@ -23,8 +21,8 @@ Mivel a funkcionális követelményeket már megfogalmaztuk, a rendszer és a k�
 
 TODO: rendszer és környezete diagram
 
-A rendszerünkkel csak felhasználók, és adminisztrátorok tudnak interakcióba lépni. Az ábrán látható szaggatott piros vonal azt jelzi, hogy a felhasználóink, és adminisztrátoraink interakcióit bizalmi szinten kezelni kell. 
-A rendszer működtetéséhez szükség lesz a felhasználók adatainak, valamint az egyes képek adatainak tárolására. A tárolt adatok között a következő kapcsolatokat kell felépíteni: A felhasználókat össze kell tudnunk kötni az általuk írt megjegyzésekkel.
+A rendszerünkkel csak felhasználók, és adminisztrátorok tudnak interakcióba lépni. Az ábrán látható szaggatott piros vonal azt jelzi, hogy a felhasználóink, és adminisztrátoraink interakcióit bizalmi szinten kezelni kell. <br />
+A rendszer működtetéséhez szükség lesz a felhasználók adatainak, valamint az egyes képek adatainak tárolására. A tárolt adatok között a következő kapcsolatokat kell felépíteni: A felhasználókat össze kell tudnunk kötni az általuk írt megjegyzésekkel. <br />
 Az online áruház, mint szoftver, biztonsági követelményeit hat nagy kategóriába sorolhatjuk: CIA és AAA. Az egyes kategóriákhoz az alábbi követelményeket határoztuk meg.
 
 Bizalmasság (confidentiality)
@@ -55,8 +53,7 @@ Auditálás (auditing)
 A követelmények ismeretében meghatározhatjuk a megvalósítandó biztonsági célokat. Ilyen cél például a biztonságos adattárolás, a naplózás, a szerepkör alapú hozzáférés-védelem, valamint a felhasználói fiókok menedzsmentje.
 
 ### 2.3. Threat assessment
-A threat assessment első lépéseként szükség van az alkalmazáshoz kapcsolódó assetek meghatározására. Ehhez az összes lehetséges aktoron végigmenve fell kell írni a hozzájuk tartozó use case-eket, és ezek alapján meghatározni a megvalósításhoz szükséges komponenseket és asseteket, melynek eredményeképp a rendszer adatfolyam diagramját kapjuk meg.
-
+A threat assessment első lépéseként szükség van az alkalmazáshoz kapcsolódó assetek meghatározására. Ehhez az összes lehetséges aktoron végigmenve fell kell írni a hozzájuk tartozó use case-eket, és ezek alapján meghatározni a megvalósításhoz szükséges komponenseket és asseteket, melynek eredményeképp a rendszer adatfolyam diagramját kapjuk meg. <br />
 Második lépés a támadó modell kidolgozása, melynek során azonosítani kell az egyes assetekhez tartozó veszélyforrásokat, ehhez a STRIDE keretrendszert használtuk.
 
 #### 2.3.1. Assetek megállapítása
@@ -65,7 +62,7 @@ Az assetek három típusra oszthatók:
 - emberi assetek
 - logikai assetek
 
-A különféle assetek megállapításához szükség van az alkalmazáshoz köthető use case-ek felírására.
+A különféle assetek megállapításához szükség van az alkalmazáshoz köthető use case-ek felírására. <br />
 Az egyszerű felhasználókhoz tartozó use case-ek az online áruházban lévő CAFF fájlok letöltése, keresése, a fájlokhoz megjegyzés írása és saját megjegyzéseinek törlésére, illetve az áruházba fájlok feltöltése. Ahhoz, hogy az alkalmazás biztonságos legyen, ezen szolgáltatások igénybevételét, ha a felhasználónak még nincs fiókja, akkor regisztráció, ha van, akkor bejelentkezés előzi meg. A felhasználóhoz tartozó use case diagram:
 
 TODO: felhasználó use case diagram
@@ -75,9 +72,13 @@ Az adminisztrátori jogosultságokkal rendelkező felhasználó (adminisztrátor
 TODO: adminisztrátor use case diagram
 
 Ezek alapján már meg lehet határozni a rendszerhez szükséges asseteket.
+
 **Fizikai assetek** lesznek a webszerverek és fizikai gépek, melyeken az alkalmazás fog futni, és az alkalmazás online természete miatt hálózati eszközök is szükségesek.
+
 Az **emberi assetek** közé a felhasználók és az adminisztrátor(ok) tartoznak.
+
 A **logikai assetek** közé tartozik a böngésző, hiszen az áruház online módon fog működni, és mivel az alkalmazás szolgáltatásainak igénybevétele bejelentkezéshez kötött, szükség lesz egy regisztrációt, illetve bejelentkezést megvalósító komponensre is. A felhasználói fiókkal rendelkező felhasználók tárolására, illetve a webáruházban lévő fájlok és hozzájuk tartozó megjegyzések tárolására pedig külön adatbázisok kellenek. Az autentikációs komponensnek tudnia kell hozzáférni a felhasználói adatbázishoz egy külön felhasználó-kezelő komponensen keresztül, hogy azonosítani tudja, hogy az éppen belépni próbáló személy valóban rendelkezik-e felhasználói fiókkal, illetve regisztráció esetén hozzá tudja adni az új felhasználót az adatbázishoz. A képekhez kapcsolódó szolgáltatásokat (feltöltés, letöltés, törlés, megjegyzés írása) egy képkezelő komponens valósítja meg, melynek hozzáférése van a képekhez tartozó adatbázishoz, és kapcsolatban áll a felhasználó-kezelővel is, hiszen kapcsolatot kell létesíteni a felhasználók és az általuk letöltött, feltöltött fájlok és azokhoz írt megjegyzéseik között.
+
 Az egyes asseteket, komponenseket, a köztük lévő interakciókat és a közöttük felmerülő biztonsági határokat az alábbi adatfolyam diagram szemlélteti:
 
 TODO: adatfolyam diagram
@@ -110,7 +111,59 @@ Mivel mind az egyszerű felhasználók, mind az adminisztrátorok rendelkeznek b
 
 A felhasználók személyes adatait és a bejelentkezéshez szükséges jelszót védeni kell, így ezek tárolása és átvitele titkosított módon kell történjen.
 
-# Native Component		
+## 3. Architektúra tervek
+A követelmények meghatározása után a következő lépés az online áruház megtervezése. A tervek megfelelő vizualizálására komponensdiagramot és szekvenciadiagramot választottunk. Az komponens diagrammal a rendszer struktúráját, a szekvencia diagrammal pedig a viselkedését mutatjuk be.
+
+### 3.1. A rendszer architektúrája
+
+TODO
+
+### 3.2. A rendszer viselkedése
+Az átláthatóság kedvéért minden use-case-hez külön szekvencia diagramot készítettünk. A két szekvenciadiagram a felhasználói és az adminisztrátori tevékenység menetét szemlélteti. <br />
+A felhasználói folyamatokat az alábbi szekvenciadiagram illusztrálja:
+
+TODO: felhasználó szekvencia diagram
+
+A felhasználó bejelentkezési adatait megadva a felhasználói adatkezelő megvizsgálja azokat. Amennyiben már beregisztrált felhasználóhoz tartoznak, felhasználóként megtörténik a bejelentkezés. Ezek után a usernek lehetősége van fájlokat keresni (6: Fájlok keresése), megjegyzést írni hozzájuk (8: Megjegyzés írása egy fájlhoz), törölni korábbi megjegyzéseit (10: Megjegyzés törlése). Ezen kívül fájlokat tölthet fel (14: Fájl feltöltése) és le (13: Fájl letöltése). <br />
+Az adminisztrátori folyamatokat ez a szekvenciadiagram szemlélteti:
+
+TODO: adminisztrátor szekvencia diagram
+
+Sikeres bejelentkezés után a Felhasználói-adatkezelő ellenőrzi, hogy a user szerepköre adminisztrátor-e. Amennyiben igen, lehetősége nyílik az adminisztrátori szerepkörhöz tartozó funkciók használatára (felhasználók módosítása, törlése; fájlok és megjegyzések törlése).
+
+## 4. Tesztelési terv
+### 4.1. Natív komponens
+A natív komponenst C/C++ nyelven fogjuk elkészíteni a Visual Studio IDE segítségével és ennek több beépített komponensét is felhasználjuk majd.
+
+A **C++ Core Guidelines** egy olyan szabályrendszer/best practice halmaz, amik telepíŧés nélkül megtalálhatóak a VS újabb verzióiban. Ezen szabályrendszernek próbálunk majd megfelelni, remélve, hogy ezáltal minőségibb kódot kapunk majd.
+
+A Visual Studio rendelkezik egy beépített **Code Analyzer**-rel, amit a forráskód statikus elemzésére fogunk használni. Azonban mivel ez nem elsősorban egy security tool, tervezzük használni a **Flawfinder** nevű python alkalmazást, ami direkt security issue-k felfedezésére készült. A célunk az, hogy vagy minden, a tool-ok által jelentett issue-t kijavítsunk, vagy false pozitív találatok esetén meg tudjuk indokolni, hogy a mi esetünkben miért nem áll fenn a probléma.
+
+Dinamikus analízisre a **valgrind**-ot szeretnénk használni, viszont mivel az nem támogatja a Windows platformot, valószínűleg csak Wine segítségével leszünk képesek tesztelni vele a natív komponenst. Elképzelhető viszont, hogy más, Windows-specifikus tool-okat is felhasználunk majd.
+
+Fuzzolásra természetesen az **AFL**-t fogjuk használni, iteratívan: addig fogjuk újra fuzzolni az alkalmazást az általa talált hibák javítása után, amíg nem sikerül elérnünk azt, hogy értelmes időn belül ne találjon újabb hibát.
+
+A funkcionális követelmények biztosítására **unit tesztek**et fogunk írni.
+
+### 4.2. Szerver-kliens tesztelés
+A tesztelés magába foglalja a funkcionális és biztonsági követelmények sikeres megvalósításának a validációját.
+
+A tesztelési folyamat során a funkcionális működés ellenőrzésével kezdve, a szerver és kliens komponenst már előre elkészített input sorozatokkal teszteljük, hogy meggyőződjünk azok elvárt működésének a helyességéről.
+
+A koncepció a következő:
+- A kliens és szerver komponensek állapotainak modellezése.
+A modellezéshez gráfokat használunk úgy, hogy az egyes csomópontok a komponensek lehetséges állapotait tükrözik (szervernél lehetséges állapot például a feldolgozás) és az élek a lehetséges inputok melyek segítségével az egyik csomópontból a másikba jutunk. 
+- Input sorozatokat készítünk úgy, hogy elérjük a teljes lefedettséget (vagyis minden élt és csomópontot érintünk). A minimális cél a független utak egy maximális halmazának a lefedettségének az elérése.
+- Teljes lefedettség elérése esetén az eredményeket dokumentáljuk.
+
+A biztonsági követelmények tesztelését a **Security Code Scan** statikus kódelemző segítségével tervezzük megoldani:
+- Első lépés a kódelemző Visual Studio környezetbe történő implementálása.
+- A kódelemzés eredménye alapján a lehetséges hibák javításának megkísérlése, dokumentálás.
+Az ezen pontban felsorolt utasítások a kódelemző hibamentes állapotáig történő ismétlése.
+- Dokumentáljuk a sikeres validáció tényét.
+
+
+# Natív komponens		
  [Local test](Local-test)		
 
  [Remote test](Remote-test)		
@@ -119,7 +172,7 @@ A felhasználók személyes adatait és a bejelentkezéshez szükséges jelszót
 
  [Sample rate](Sample-rate)		
 
-# Testing and Implementation	
+# Implementáció és tesztelés	
  [Server side test](Server-side-test)		
 
  [Client side test](Client-side-test)

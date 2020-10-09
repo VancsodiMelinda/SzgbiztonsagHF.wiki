@@ -14,7 +14,7 @@ Jogosultságok tekintetében a felhasználónak lehetősége nyílik fájl(ok) f
 A feltöltött fájlok feldolgozása és megjelenítése természetesen a rendszer alapvető feladatai közé tartoznak. A szerver oldali követelmények a CAFF formátumú fájlok feldolgozása, illetve ezen fájlokból előnézet generálása a webshopban való megjelenítéshez. <br />
 Az alábbi ábrán láthatóak az egyes aktorok a hozzájuk tartozó felhasználási szcenáriókkal:
 
-TODOD: felhasználási szcenáriók diagram
+![Felhasználási szcenáriók](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/Felhaszn%C3%A1l%C3%A1si%20szcen%C3%A1ri%C3%B3k.png)
 
 ### 2.2. Biztonsági követelmények és célok
 Mivel a funkcionális követelményeket már megfogalmaztuk, a rendszer és a környezete az alábbi ábra szerint képzelhetjük el:
@@ -65,11 +65,11 @@ Az assetek három típusra oszthatók:
 A különféle assetek megállapításához szükség van az alkalmazáshoz köthető use case-ek felírására. <br />
 Az egyszerű felhasználókhoz tartozó use case-ek az online áruházban lévő CAFF fájlok letöltése, keresése, a fájlokhoz megjegyzés írása és saját megjegyzéseinek törlésére, illetve az áruházba fájlok feltöltése. Ahhoz, hogy az alkalmazás biztonságos legyen, ezen szolgáltatások igénybevételét, ha a felhasználónak még nincs fiókja, akkor regisztráció, ha van, akkor bejelentkezés előzi meg. A felhasználóhoz tartozó use case diagram:
 
-TODO: felhasználó use case diagram
+![Felhasználói use case diagram](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/Use%20case%20diagram%20felhaszn%C3%A1l%C3%B3.png)
 
 Az adminisztrátori jogosultságokkal rendelkező felhasználó (adminisztrátor) feladata az oldal üzemeltetése és a rajta lévő tartalom monitorozása, így ő nem képes az egyszerű felhasználó által igénybe vehető szolgáltatásokat használni (fájl feltöltés, letöltés stb.), hanem feladata szükség esetén felhasználói fiókok, fájlok, megjegyzések törlése vagy felhasználói fiókok módosítása. Az adminisztrátorhoz tartozó use case diagram:
 
-TODO: adminisztrátor use case diagram
+![Adminisztrátori use case diagram](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/Use%20case%20diagram%20adminisztr%C3%A1tor.png)
 
 Ezek alapján már meg lehet határozni a rendszerhez szükséges asseteket.
 
@@ -81,7 +81,7 @@ A **logikai assetek** közé tartozik a böngésző, hiszen az áruház online m
 
 Az egyes asseteket, komponenseket, a köztük lévő interakciókat és a közöttük felmerülő biztonsági határokat az alábbi adatfolyam diagram szemlélteti:
 
-TODO: adatfolyam diagram
+![Adatfolyam diagram](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/Adatfolyam%20diagram.png)
 
 #### 2.3.2. Támadó modell kidolgozása
 Az alkalmazáshoz kapcsolódó különféle veszélyforrások feltárásához a STRIDE keretrendszert használtuk. Ezen modell 6 kategóriába sorolja a potenciális veszélyforrásokat, ezzel egy alapot adva a biztonsági rések megtalálásához. Ehhez különféle lehetséges támadási szcenáriókat, ún. abuse case-eket írtunk fel.

@@ -19,7 +19,7 @@ Az alábbi ábrán láthatóak az egyes aktorok a hozzájuk tartozó felhasznál
 ### 2.2. Biztonsági követelmények és célok
 Mivel a funkcionális követelményeket már megfogalmaztuk, a rendszer és a környezete az alábbi ábra szerint képzelhetjük el:
 
-TODO: rendszer és környezete diagram
+![Rendszer és környezete](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/2.2_block_diagram.png)
 
 A rendszerünkkel csak felhasználók, és adminisztrátorok tudnak interakcióba lépni. Az ábrán látható szaggatott piros vonal azt jelzi, hogy a felhasználóink, és adminisztrátoraink interakcióit bizalmi szinten kezelni kell. <br />
 A rendszer működtetéséhez szükség lesz a felhasználók adatainak, valamint az egyes képek adatainak tárolására. A tárolt adatok között a következő kapcsolatokat kell felépíteni: A felhasználókat össze kell tudnunk kötni az általuk írt megjegyzésekkel. <br />
@@ -122,12 +122,12 @@ TODO
 Az átláthatóság kedvéért minden use-case-hez külön szekvencia diagramot készítettünk. A két szekvenciadiagram a felhasználói és az adminisztrátori tevékenység menetét szemlélteti. <br />
 A felhasználói folyamatokat az alábbi szekvenciadiagram illusztrálja:
 
-TODO: felhasználó szekvencia diagram
+![Felhasználó szekvenciadiagram](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/3.2_felhasznalo_szekvencia.png)
 
 A felhasználó bejelentkezési adatait megadva a felhasználói adatkezelő megvizsgálja azokat. Amennyiben már beregisztrált felhasználóhoz tartoznak, felhasználóként megtörténik a bejelentkezés. Ezek után a usernek lehetősége van fájlokat keresni (6: Fájlok keresése), megjegyzést írni hozzájuk (8: Megjegyzés írása egy fájlhoz), törölni korábbi megjegyzéseit (10: Megjegyzés törlése). Ezen kívül fájlokat tölthet fel (14: Fájl feltöltése) és le (13: Fájl letöltése). <br />
 Az adminisztrátori folyamatokat ez a szekvenciadiagram szemlélteti:
 
-TODO: adminisztrátor szekvencia diagram
+![Adminisztrátor szekvencia diagram](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/3.2_admin_szekvencia.png)
 
 Sikeres bejelentkezés után a Felhasználói-adatkezelő ellenőrzi, hogy a user szerepköre adminisztrátor-e. Amennyiben igen, lehetősége nyílik az adminisztrátori szerepkörhöz tartozó funkciók használatára (felhasználók módosítása, törlése; fájlok és megjegyzések törlése).
 

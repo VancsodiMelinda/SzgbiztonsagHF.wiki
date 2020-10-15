@@ -115,6 +115,7 @@ A felhasználók személyes adatait és a bejelentkezéshez szükséges jelszót
 A követelmények meghatározása után a következő lépés az online áruház megtervezése. A tervek megfelelő vizualizálására komponensdiagramot és szekvenciadiagramot választottunk. Az komponens diagrammal a rendszer struktúráját, a szekvencia diagrammal pedig a viselkedését mutatjuk be.
 
 ### 3.1. A rendszer architektúrája
+![Az online áruház komponens diagramja](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/Komponens.png)
 A rendszer több komponensből áll, amiket a fenti ábra szemléltet. A rendszer összesen tizenegy interfészt nyújt a felhasználók számára:
 * Felhasználói fiók létrehozása: Ezen az interfészen keresztül tudják a felhasználók regisztrálni magukat (új felhasználói fiók létrehozása).
 * Bejelentkezés: A felhasználók és az adminisztrátorok ezen az interfészen keresztül tudnak bejelentkezni a rendszerbe.
@@ -130,7 +131,7 @@ A rendszer több komponensből áll, amiket a fenti ábra szemléltet. A rendsze
 
 A felhasználói és a személyes adatok a felhasználói adatbázisban tároljuk. Az adatok kezeléséhez egy különálló logikai komponenst fogunk megvalósítani. A fájlok kezelése és tárolása ugyanilyen séma szerint lesz megvalósítva. A fájlok kezeléséért felelős komponensnek szerepkörhöz kötötten kell döntenie az egyes tevékenységek engedélyezéséről vagy tiltásáról. ehhez ismernie kell, hogy a kérést indító felhasználó, vagy adminisztrátor-e, azaz ismernie kell a felhasználói szerepköröket.
 Mindkét logikai egység naplózza a végrehajtott tevékenységeket.
-
+![Biztonsági követelményekkel ellátott komponens diagram](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/KomponensUMLsec.png)
 A rendszer komponens diagramján az UMLsec segítségével jeleníthetünk meg biztonsági követelményeket, ahogy a fenti ábrán látható.
 A rendszer szempontjából kritikus fontosságú erőforrások a két adatbázis és a napló, ezért ezeket **<<critical>>** sztereotípiával láttuk el. A **Felhasználói adatbázis** és a **Fájl adatbázis** eseteben tagged value-kal jeleztük a kritikus fontosságú aspektusokat. Az adatbázisokat és naplókat felhasználó komponensek dependenciákon keresztül mutatják függésüket az erőforrásoktól. A dependenciákon szintén sztereotípiákkal jelezzük a felhasználás során biztosítandó biztonsági követelményeket. A felhasználók számára elérhető interfészeken tagged value-k mutatják, hogy az azt megvalósító komponenseknek a rendszer milyen aspektusait kell megvédeniük.
 

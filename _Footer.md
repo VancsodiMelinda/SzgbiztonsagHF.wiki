@@ -115,8 +115,24 @@ A felhasználók személyes adatait és a bejelentkezéshez szükséges jelszót
 A követelmények meghatározása után a következő lépés az online áruház megtervezése. A tervek megfelelő vizualizálására komponensdiagramot és szekvenciadiagramot választottunk. Az komponens diagrammal a rendszer struktúráját, a szekvencia diagrammal pedig a viselkedését mutatjuk be.
 
 ### 3.1. A rendszer architektúrája
+A rendszer több komponensből áll, amiket a fenti ábra szemléltet. A rendszer összesen tizenegy interfészt nyújt a felhasználók számára:
+* Felhasználói fiók létrehozása: Ezen az interfészen keresztül tudják a felhasználók regisztrálni magukat (új felhasználói fiók létrehozása).
+* Bejelentkezés: A felhasználók és az adminisztrátorok ezen az interfészen keresztül tudnak bejelentkezni a rendszerbe.
+* Felhasználói adat módosítása: A felhasználók ezen az interfészen keresztül tudják módosítani személyes adataikat és jelszavukat.
+* Felhasználói adat lekérdezése: Az adminisztrátorok ezen az interfészen keresztül tudják lekérni egy-egy felhasználó adatait.
+* Felhasználói fiók törlése: Az adminisztrátorok ezen az interfészen keresztül tudnak felhasználókat törölni a rendszerből.
+* Fájl feltöltése: Ezen az interfészen keresztül tudnak a felhasználók fájlokat feltölteni a rendszerbe.
+* Fájl letöltése: Ezen az interfészen keresztül tudnak a felhasználók fájlokat letölteni a rendszerből.
+* Fájl keresése: Ez az interfész szolgál a fájlok keresésének lehetővé tételére.
+* Fájl törlése: Az adminisztrátorok ezen az interfészen keresztül tudnak fájlt törölni.
+* Megjegyzés írása: Ezen az interfészen keresztül tudnak a felhasználók megjegyzést írni a fájlokhoz.
+* Megjegyzés törlése: Ezen az interfészen keresztül tudják a felhasználók saját megjegyzéseiket törölni, illetve az adminisztrátorok mások megjegyzéseit is.
 
-TODO
+A felhasználói és a személyes adatok a felhasználói adatbázisban tároljuk. Az adatok kezeléséhez egy különálló logikai komponenst fogunk megvalósítani. A fájlok kezelése és tárolása ugyanilyen séma szerint lesz megvalósítva. A fájlok kezeléséért felelős komponensnek szerepkörhöz kötötten kell döntenie az egyes tevékenységek engedélyezéséről vagy tiltásáról. ehhez ismernie kell, hogy a kérést indító felhasználó, vagy adminisztrátor-e, azaz ismernie kell a felhasználói szerepköröket.
+Mindkét logikai egység naplózza a végrehajtott tevékenységeket.
+
+A rendszer komponens diagramján az UMLsec segítségével jeleníthetünk meg biztonsági követelményeket, ahogy a fenti ábrán látható.
+A rendszer szempontjából kritikus fontosságú erőforrások a két adatbázis és a napló, ezért ezeket **<<critical>>** sztereotípiával láttuk el. A **Felhasználói adatbázis** és a **Fájl adatbázis** eseteben tagged value-kal jeleztük a kritikus fontosságú aspektusokat. Az adatbázisokat és naplókat felhasználó komponensek dependenciákon keresztül mutatják függésüket az erőforrásoktól. A dependenciákon szintén sztereotípiákkal jelezzük a felhasználás során biztosítandó biztonsági követelményeket. A felhasználók számára elérhető interfészeken tagged value-k mutatják, hogy az azt megvalósító komponenseknek a rendszer milyen aspektusait kell megvédeniük.
 
 ### 3.2. A rendszer viselkedése
 Az átláthatóság kedvéért minden use-case-hez külön szekvencia diagramot készítettünk. A két szekvenciadiagram a felhasználói és az adminisztrátori tevékenység menetét szemlélteti. <br />

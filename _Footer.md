@@ -6,6 +6,7 @@ A megvalósítás során használni kívánt technológiák:
 - Kliens: HTML, CSS, JS
 - Szerver: C#, ASP.NET Core
 - Parser: C/C++
+- Adatbázis: MsSQL
 
 ## 2. Követelmények
 ### 2.1. Funkcionális követelmények

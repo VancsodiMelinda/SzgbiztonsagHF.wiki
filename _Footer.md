@@ -1,6 +1,6 @@
 # Tervezés
 ## 1. Bevezetés
-A feladat egy olyan online áruház alkalmazás készítése, melyben egyedi formátumú CIFF képekből álló CAFF formátumú animált képeket lehet vásárolni, és mely eleget tesz egy biztonságkritikus szoftver követelményeinek. Ennek biztosításához szükség van az alkalmazás tervezésének, fejlesztésének és tesztelési folyamatának a megtervezéséhez, melynek során a funkcionális követelményeken túl hangsúlyt kell fektetni a biztonsági követelményekre is. Ennek érdekében Threat, Risk, Vulnerability analízist hajtottunk végre, melynek során azonosítottuk a rendszert és annak környezetét, a biztonsági követelményeket (CIA + AAA), elvégeztük a veszélyek felmérését (threat assessment), és a védekezési mechanizmusok felírását. Ezt követően elkészítettük az architektúra tervét, megjelölve a használni kívánt technológiákat, valamint az alkalmazás biztonságának ellenőrzésére és javítására a tesztelési tervet.
+A feladat egy olyan online áruház alkalmazás készítése, melyben egyedi formátumú CIFF képekből álló CAFF formátumú animált képeket lehet vásárolni, és mely eleget tesz egy biztonságkritikus szoftver követelményeinek. Ennek biztosításához szükség van az alkalmazás tervezésének, fejlesztésének és tesztelési folyamatának a megtervezéséhez, melynek során a funkcionális követelményeken túl hangsúlyt kell fektetni a biztonsági követelményekre is. Ennek érdekében Threat, Risk, Vulnerability analízist hajtottunk végre, melynek során azonosítottuk a rendszert és annak környezetét, a biztonsági követelményeket (CIA + AAA), elvégeztük a veszélyek felmérését (threat assessment), és a védekezési mechanizmusok felírását. Ezt követően elkészítettük az architektúra tervét, valamint az alkalmazás fukcionalitásának, biztonságának ellenőrzésére és javítására a tesztelési tervet.
 
 A megvalósítás során használni kívánt technológiák:
 - Kliens: HTML, CSS, JS
@@ -18,12 +18,12 @@ Az alábbi ábrán láthatóak az egyes aktorok a hozzájuk tartozó felhasznál
 ![Felhasználási szcenáriók](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/Felhaszn%C3%A1l%C3%A1si%20szcen%C3%A1ri%C3%B3k.png)
 
 ### 2.2. Biztonsági követelmények és célok
-Mivel a funkcionális követelményeket már megfogalmaztuk, a rendszer és a környezete az alábbi ábra szerint képzelhetjük el:
+Mivel a funkcionális követelményeket már megfogalmaztuk, a rendszert és a környezetét az alábbi ábra szerint képzelhetjük el:
 
 ![Rendszer és környezete](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/2.2_block_diagram.png)
 
 A rendszerünkkel csak felhasználók, és adminisztrátorok tudnak interakcióba lépni. Az ábrán látható szaggatott piros vonal azt jelzi, hogy a felhasználóink, és adminisztrátoraink interakcióit bizalmi szinten kezelni kell. <br />
-A rendszer működtetéséhez szükség lesz a felhasználók adatainak, valamint az egyes képek adatainak tárolására. A tárolt adatok között a következő kapcsolatokat kell felépíteni: A felhasználókat össze kell tudnunk kötni az általuk írt megjegyzésekkel. <br />
+A rendszer működtetéséhez szükség lesz a felhasználók adatainak, valamint az egyes képek adatainak tárolására. A tárolt adatok között a következő kapcsolatokat kell felépíteni: A felhasználókat össze kell tudnunk kötni az általuk írt megjegyzésekkel és letöltött képeikkel. <br />
 Az online áruház, mint szoftver, biztonsági követelményeit hat nagy kategóriába sorolhatjuk: CIA és AAA. Az egyes kategóriákhoz az alábbi követelményeket határoztuk meg.
 
 Bizalmasság (confidentiality)
@@ -45,7 +45,7 @@ Autentikáció (authentication)
 - A felhasználó csak bejelentkezés után tud fájlt fel- és letölteni, megjegyzést írni, illetve keresni.
 
 Autorizáció (authorization)
-- A fájlok, megjegyzések és felhasználók törlése az adminisztrátori szerepkörhöz kötött.
+- A fájlok, megjegyzések és felhasználók törlése az adminisztrátori szerepkörhöz kötött, illetve a felhasználók csak saját megjegyzéseiket tudják törölni.
 
 Auditálás (auditing)
 - A felhasználók fel- és letöltéseit, illetve megjegyzéseit, a megjegyzések törlését naplózni kell.
@@ -54,7 +54,7 @@ Auditálás (auditing)
 A követelmények ismeretében meghatározhatjuk a megvalósítandó biztonsági célokat. Ilyen cél például a biztonságos adattárolás, a naplózás, a szerepkör alapú hozzáférés-védelem, valamint a felhasználói fiókok menedzsmentje.
 
 ### 2.3. Threat assessment
-A threat assessment első lépéseként szükség van az alkalmazáshoz kapcsolódó assetek meghatározására. Ehhez az összes lehetséges aktoron végigmenve fell kell írni a hozzájuk tartozó use case-eket, és ezek alapján meghatározni a megvalósításhoz szükséges komponenseket és asseteket, melynek eredményeképp a rendszer adatfolyam diagramját kapjuk meg. <br />
+A threat assessment első lépéseként szükség van az alkalmazáshoz kapcsolódó assetek meghatározására. Ehhez az összes lehetséges aktoron végigmenve fel kell írni a hozzájuk tartozó use case-eket, és ezek alapján meghatározni a megvalósításhoz szükséges komponenseket és asseteket, melynek eredményeképp a rendszer adatfolyam diagramját kapjuk meg. <br />
 Második lépés a támadó modell kidolgozása, melynek során azonosítani kell az egyes assetekhez tartozó veszélyforrásokat, ehhez a STRIDE keretrendszert használtuk.
 
 #### 2.3.1. Assetek megállapítása
@@ -64,11 +64,11 @@ Az assetek három típusra oszthatók:
 - logikai assetek
 
 A különféle assetek megállapításához szükség van az alkalmazáshoz köthető use case-ek felírására. <br />
-Az egyszerű felhasználókhoz tartozó use case-ek az online áruházban lévő CAFF fájlok letöltése, keresése, a fájlokhoz megjegyzés írása és saját megjegyzéseinek törlésére, illetve az áruházba fájlok feltöltése. Ahhoz, hogy az alkalmazás biztonságos legyen, ezen szolgáltatások igénybevételét, ha a felhasználónak még nincs fiókja, akkor regisztráció, ha van, akkor bejelentkezés előzi meg. A felhasználóhoz tartozó use case diagram:
+Az egyszerű felhasználókhoz tartozó use case-ek az online áruházban lévő CAFF fájlok letöltése, keresése, a fájlokhoz megjegyzés írása és saját megjegyzéseinek törlése, illetve az áruházba fájlok feltöltése. Ahhoz, hogy az alkalmazás biztonságos legyen, ezen szolgáltatások igénybevételét, ha a felhasználónak még nincs fiókja, akkor regisztráció, ha van, akkor bejelentkezés előzi meg. A felhasználóhoz tartozó use case diagram:
 
 ![Felhasználói use case diagram](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/Use%20case%20diagram%20felhaszn%C3%A1l%C3%B3.png)
 
-Az adminisztrátori jogosultságokkal rendelkező felhasználó (adminisztrátor) feladata az oldal üzemeltetése és a rajta lévő tartalom monitorozása, így ő nem képes az egyszerű felhasználó által igénybe vehető szolgáltatásokat használni (fájl feltöltés, letöltés stb.), hanem feladata szükség esetén felhasználói fiókok, fájlok, megjegyzések törlése vagy felhasználói fiókok módosítása. Az adminisztrátorhoz tartozó use case diagram:
+Az adminisztrátori jogosultságokkal rendelkező felhasználó (adminisztrátor) feladata az oldal üzemeltetése és a rajta lévő tartalom monitorozása, így ő nem képes az egyszerű felhasználó által igénybe vehető szolgáltatások többségét használni (fájl feltöltés, letöltés stb.), hanem feladata szükség esetén felhasználói fiókok, fájlok, megjegyzések törlése vagy felhasználói fiókok módosítása. Az adminisztrátorhoz tartozó use case diagram:
 
 ![Adminisztrátori use case diagram](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/Use%20case%20diagram%20adminisztr%C3%A1tor.png)
 
@@ -95,7 +95,7 @@ Az alkalmazáshoz kapcsolódó különféle veszélyforrások feltárásához a 
 
 **Tevékenység letagadása** (repudiation) állhat fenn, ha egy felhasználó kéretlen fájlt tölt fel vagy megjegyzést ír, hogy aztán azt később törölve tagadni tudja ezen cselekedetek elvégzését. Ez kiküszöbölhető a különféle tevékenységek valamilyen szintű naplózásával és nyomon követhetőségének implementálásával.
 
-**Információ szivárgás** (information disclosure) akkor állhat fenn, ha például egy bejelentkezett felhasználó hozzáférést kap titkos adatokhoz, például más felhasználó személyes adatait is látja, nem csak a felhasználónevét, vagy látja, hogy az egyes fájlokat kik töltötték le.
+**Információ szivárgás** (information disclosure) akkor állhat fenn, ha egy bejelentkezett felhasználó hozzáférést kap titkos adatokhoz, például más felhasználó személyes adatait is látja, nem csak a felhasználónevét, vagy látja, hogy az egyes fájlokat kik töltötték le.
 
 **Szolgáltatás-megtagadás** (denial of service) esetén a támadók valamilyen módon elérhetetlenné teszik a felhasználók számára az applikáció szolgáltatásainak igénybevételét, például a webszerver ellen indított támadással.
 
@@ -108,7 +108,7 @@ Az applikáció használatához feltétel lesz egy autentikációs lépés, vagy
 
 Az egyes felhasználók (egyszerű felhasználó és adminisztrátor) különféle szerepkörrel rendelkeznek, így egyes műveletek elvégzéséhez csak adminisztrátorok jogosultak (felhasználó és fájl törlése), illetve egy felhasználó csak saját maga által írt megjegyzést törölhet. Ezen műveletek elvégzése előtt tehát szükség van a jogosultsági szint ellenőrzésére szerep alapú autorizációs eljárás implementálásával.
 
-Mivel mind az egyszerű felhasználók, mind az adminisztrátorok rendelkeznek bizonyos törlési jogokkal, ezen tevékenységeket naplózni kell az elszámoltathatóság biztosítása érdekében
+Mivel mind az egyszerű felhasználók, mind az adminisztrátorok rendelkeznek bizonyos törlési, illetve módosítási jogokkal, ezen tevékenységeket naplózni kell az elszámoltathatóság biztosítása érdekében.
 
 A felhasználók személyes adatait és a bejelentkezéshez szükséges jelszót védeni kell, így ezek tárolása és átvitele titkosított módon kell történjen.
 
@@ -157,7 +157,7 @@ Sikeres bejelentkezés után a Felhasználói-adatkezelő ellenőrzi, hogy a use
 ### 4.1. Natív komponens
 A natív komponenst C/C++ nyelven fogjuk elkészíteni a Visual Studio IDE segítségével és ennek több beépített komponensét is felhasználjuk majd.
 
-A **C++ Core Guidelines** egy olyan szabályrendszer/best practice halmaz, amik telepíŧés nélkül megtalálhatóak a VS újabb verzióiban. Ezen szabályrendszernek próbálunk majd megfelelni, remélve, hogy ezáltal minőségibb kódot kapunk majd.
+A **C++ Core Guidelines** egy olyan szabályrendszer/best practice halmaz, amik telepítés nélkül megtalálhatóak a VS újabb verzióiban. Ezen szabályrendszernek próbálunk majd megfelelni, remélve, hogy ezáltal minőségibb kódot kapunk majd.
 
 A Visual Studio rendelkezik egy beépített **Code Analyzer**-rel, amit a forráskód statikus elemzésére fogunk használni. Azonban mivel ez nem elsősorban egy security tool, tervezzük használni a **Flawfinder** nevű python alkalmazást, ami direkt security issue-k felfedezésére készült. A célunk az, hogy vagy minden, a tool-ok által jelentett issue-t kijavítsunk, vagy false pozitív találatok esetén meg tudjuk indokolni, hogy a mi esetünkben miért nem áll fenn a probléma.
 
@@ -174,7 +174,7 @@ A tesztelési folyamat során a funkcionális működés ellenőrzésével kezdv
 
 A koncepció a következő:
 - A kliens és szerver komponensek állapotainak modellezése.
-A modellezéshez gráfokat használunk úgy, hogy az egyes csomópontok a komponensek lehetséges állapotait tükrözik (szervernél lehetséges állapot például a feldolgozás) és az élek a lehetséges inputok melyek segítségével az egyik csomópontból a másikba jutunk. 
+A modellezéshez gráfokat használunk úgy, hogy az egyes csomópontok a komponensek lehetséges állapotait tükrözik (szervernél lehetséges állapot például a feldolgozás) és az élek a lehetséges inputok, melyek segítségével az egyik csomópontból a másikba jutunk. 
 - Input sorozatokat készítünk úgy, hogy elérjük a teljes lefedettséget (vagyis minden élt és csomópontot érintünk). A minimális cél a független utak egy maximális halmazának a lefedettségének az elérése.
 - Teljes lefedettség elérése esetén az eredményeket dokumentáljuk.
 

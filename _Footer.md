@@ -198,3 +198,4 @@ Az ezen pontban felsorolt utasítások a kódelemző hibamentes állapotáig tö
  [Server side test](Server-side-test)		
 
  [Client side test](Client-side-test)
+Kliens oldal drótváza: https://www.fluidui.com/editor/live/preview/cF9CVXNYU0VFazJOc2tVNDdnU0RuUkpXaW1zVndONjVhNQ==

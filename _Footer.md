@@ -5,7 +5,7 @@ A feladat egy olyan online áruház alkalmazás készítése, melyben egyedi for
 A megvalósítás során használni kívánt technológiák:
 - Kliens: HTML, CSS, JS
 - Szerver: C#, ASP.NET Core
-- Parser: C/C++
+- Parser: C++
 - Adatbázis: MS SQL
 
 ## 2. Követelmények

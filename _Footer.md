@@ -185,14 +185,256 @@ Az ezen pontban felsorolt utasítások a kódelemző hibamentes állapotáig tö
 - Dokumentáljuk a sikeres validáció tényét.
 
 
-# Natív komponens		
- [Local test](Local-test)		
+# Natív komponens
 
- [Remote test](Remote-test)		
+## Visual Studio Code Analysis
 
- [Pooling tests](Pooling-tests)		
+A natív komponens fejlesztéséhez felhasználtuk a Visual Studio Code Analysis megoldását, a használt szabályokat az `all.ruleset` fájlt tartalmazza.
+A használt bitmap libtől eltekintve 7 warning maradt a kódunkban, minden esetben helyben, kommentekkel dokumentáltuk hogy mi a probléma, miért fals pozitív találat ez a tool részéről és miért nem fogjuk kijavítani. Ezek a következő formátumban találhatóak a kódban:
 
- [Sample rate](Sample-rate)		
+```
+// warning message
+//  comment explaining why it's not applicable
+#prage warning(suppress: ...)
+```
+
+## Unit tesztek
+
+## Flawfinder
+
+```
+17:01:42 with roli in SzgbiztonsagHF/Parser on  master ➜ ~/.local/bin/flawfinder --diffhitlist=ff-hits.list -S .
+Flawfinder version 2.0.11, (C) 2001-2019 David A. Wheeler.
+Showing hits not in ff-hits.list
+Number of rules (primarily dangerous function names) in C/C++ ruleset: 223
+Examining ./ciff.h
+Examining ./Parser.cpp
+Examining ./caff.h
+Examining ./bitmap_image.hpp
+Examining ./error.h
+Examining ./ciff.cpp
+Examining ./caff.cpp
+
+FINAL RESULTS:
+
+./Parser.cpp:80:  [2] (misc) open:Check when opening files - can an attacker redirect it (via symlinks), force the opening of special file type (e.g., device files), move things around to create a race condition, control its ancestors, or change its contents? (CWE-362).
+
+# ennél atomibb megoldást nem találtunk fájlmegnyitásra
+
+./bitmap_image.hpp:467:  [2] (buffer) char:Statically-sized arrays can be improperly restricted, leading to potential overflows or other issues (CWE-119!/CWE-120).  Perform bounds checking, use functions that limit length, or ensure that the size is larger than the maximum possible length. 
+
+# mivel nincs kapacitásunk részletesen kitesztelni és a funkcionalitásánal egy egy kis részét használjuk, megbízunk a külső library-ben
+
+./bitmap_image.hpp:1577:  [2] (buffer) char:Statically-sized arrays can be improperly restricted, leading to potential overflows or other issues (CWE-119!/CWE-120).  Perform bounds checking, use functions that limit length, or ensure that the size is larger than the maximum possible length. 
+
+# mivel nincs kapacitásunk részletesen kitesztelni és a funkcionalitásánal egy egy kis részét használjuk, megbízunk a külső library-ben
+
+./caff.cpp:116:  [2] (misc) open:Check when opening files - can an attacker redirect it (via symlinks), force the opening of special file type (e.g., device files), move things around to create a race condition, control its ancestors, or change its contents? (CWE-362).  
+
+# ennél atomibb megoldást nem találtunk fájlmegnyitásra
+
+./caff.h:23:  [2] (buffer) char:Statically-sized arrays can be improperly restricted, leading to potential overflows or other issues (CWE-119!/CWE-120).  Perform bounds checking, use functions that limit length, or ensure that the size is larger than the maximum possible length. 
+
+# egyesével olvasunk bájtokat a tömbbe, overflow lehetősége nem áll fenn
+
+./ciff.h:37:  [2] (buffer) char:Statically-sized arrays can be improperly restricted, leading to potential overflows or other issues (CWE-119!/CWE-120).  Perform bounds checking, use functions that limit length, or ensure that the size is larger than the maximum possible length. 
+
+# egyesével olvasunk bájtokat a tömbbe, overflow lehetősége nem áll fenn
+
+./bitmap_image.hpp:1385:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# mivel nincs kapacitásunk részletesen kitesztelni és a funkcionalitásánal egy egy kis részét használjuk, megbízunk a külső library-ben
+
+./bitmap_image.hpp:1607:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# mivel nincs kapacitásunk részletesen kitesztelni és a funkcionalitásánal egy egy kis részét használjuk, megbízunk a külső library-ben
+
+./bitmap_image.hpp:1608:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# mivel nincs kapacitásunk részletesen kitesztelni és a funkcionalitásánal egy egy kis részét használjuk, megbízunk a külső library-ben
+
+./caff.cpp:20:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./caff.cpp:21:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./caff.cpp:22:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./caff.cpp:31:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./caff.cpp:33:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./caff.cpp:48:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./caff.cpp:50:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./caff.cpp:52:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./caff.cpp:54:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./caff.cpp:58:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./caff.cpp:73:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./caff.cpp:178:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./caff.cpp:199:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./ciff.cpp:34:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./ciff.cpp:38:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+./ciff.cpp:40:  [1] (buffer) read:Check buffer boundaries if used in a loop including recursive loops (CWE-120, CWE-20).  
+
+# nem ciklusban használjuk a read-et és pontosan annyi bájtot olvasunk, amennyi a változóba fér
+
+ANALYSIS SUMMARY:
+
+Hits = 25
+Lines analyzed = 5826 in approximately 0.13 seconds (43176 lines/second)
+Physical Source Lines of Code (SLOC) = 4909
+Hits@level = [0]   0 [1]  19 [2]   6 [3]   0 [4]   0 [5]   0
+Hits@level+ = [0+]  25 [1+]  25 [2+]   6 [3+]   0 [4+]   0 [5+]   0
+Hits/KSLOC@level+ = [0+] 5.09269 [1+] 5.09269 [2+] 1.22224 [3+]   0 [4+]   0 [5+]   0
+Minimum risk level = 1
+Not every hit is necessarily a security vulnerability.
+There may be other security vulnerabilities; review your code!
+See 'Secure Programming HOWTO'
+(https://dwheeler.com/secure-programs) for more information.
+```
+
+## Valgrind
+
+```
+$ valgrind --tool=memcheck --leak-check=yes --show-reachable=yes --num-callers=20 --track-fds=yes ./caff_parser ../ParserTestFiles/1.caff /tmp/ 
+==38274== Memcheck, a memory error detector
+==38274== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==38274== Using Valgrind-3.15.0 and LibVEX; rerun with -h for copyright info
+==38274== Command: ./caff_parser ../ParserTestFiles/1.caff /tmp/
+==38274== 
+==38274== 
+==38274== FILE DESCRIPTORS: 4 open at exit.
+==38274== Open file descriptor 12: /dev/dri/card0
+==38274==    <inherited from parent>
+==38274== 
+==38274== Open file descriptor 2: /dev/pts/0
+==38274==    <inherited from parent>
+==38274== 
+==38274== Open file descriptor 1: /dev/pts/0
+==38274==    <inherited from parent>
+==38274== 
+==38274== Open file descriptor 0: /dev/pts/0
+==38274==    <inherited from parent>
+==38274== 
+==38274== 
+==38274== HEAP SUMMARY:
+==38274==     in use at exit: 0 bytes in 0 blocks
+==38274==   total heap usage: 1,379 allocs, 1,379 frees, 6,141,391 bytes allocated
+==38274== 
+==38274== All heap blocks were freed -- no leaks are possible
+==38274== 
+==38274== For lists of detected and suppressed errors, rerun with: -s
+==38274== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+$ valgrind --tool=memcheck --leak-check=yes --show-reachable=yes --num-callers=20 --track-fds=yes ./caff_parser ../ParserTestFiles/2.caff /tmp/
+==38382== Memcheck, a memory error detector
+==38382== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==38382== Using Valgrind-3.15.0 and LibVEX; rerun with -h for copyright info
+==38382== Command: ./caff_parser ../ParserTestFiles/2.caff /tmp/
+==38382== 
+--tool=memcheck --leak-check=yes --show-reachable=yes --num-callers=20 --track-fds=yes==38382== 
+==38382== FILE DESCRIPTORS: 4 open at exit.
+==38382== Open file descriptor 12: /dev/dri/card0
+==38382==    <inherited from parent>
+==38382== 
+==38382== Open file descriptor 2: /dev/pts/0
+==38382==    <inherited from parent>
+==38382== 
+==38382== Open file descriptor 1: /dev/pts/0
+==38382==    <inherited from parent>
+==38382== 
+==38382== Open file descriptor 0: /dev/pts/0
+==38382==    <inherited from parent>
+==38382== 
+==38382== 
+==38382== HEAP SUMMARY:
+==38382==     in use at exit: 0 bytes in 0 blocks
+==38382==   total heap usage: 2,728 allocs, 2,728 frees, 10,182,221 bytes allocated
+==38382== 
+==38382== All heap blocks were freed -- no leaks are possible
+==38382== 
+==38382== For lists of detected and suppressed errors, rerun with: -s
+==38382== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+$ valgrind --tool=memcheck --leak-check=yes --show-reachable=yes --num-callers=20 --track-fds=yes ./caff_parser ../ParserTestFiles/3.caff /tmp/
+==38722== Memcheck, a memory error detector
+==38722== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==38722== Using Valgrind-3.15.0 and LibVEX; rerun with -h for copyright info
+==38722== Command: ./caff_parser ../ParserTestFiles/3.caff /tmp/
+==38722== 
+==38722== 
+==38722== FILE DESCRIPTORS: 4 open at exit.
+==38722== Open file descriptor 12: /dev/dri/card0
+==38722==    <inherited from parent>
+==38722== 
+==38722== Open file descriptor 2: /dev/pts/0
+==38722==    <inherited from parent>
+==38722== 
+==38722== Open file descriptor 1: /dev/pts/0
+==38722==    <inherited from parent>
+==38722== 
+==38722== Open file descriptor 0: /dev/pts/0
+==38722==    <inherited from parent>
+==38722== 
+==38722== 
+==38722== HEAP SUMMARY:
+==38722==     in use at exit: 0 bytes in 0 blocks
+==38722==   total heap usage: 1,376 allocs, 1,376 frees, 4,123,248 bytes allocated
+==38722== 
+==38722== All heap blocks were freed -- no leaks are possible
+==38722== 
+==38722== For lists of detected and suppressed errors, rerun with: -s
+==38722== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+```
+
+A valgrind nem talált memory leak-eket a kódunkban, és minden olyan file descriptort, amit mi nyitunk meg, be is zárunk.
+
+## AFL
+
+Fuzzoláshoz az AFL-t használtuk és az Address Sanitizer bekapcsolásával fordítottuk le az alkalmazásunkat, input fájlként pedig az összes kiadott és általunk készített teszt fájlt felhasználtuk.
+
+```
+Work in progress
+```
 
 # Implementáció és tesztelés	
  [Server side test](Server-side-test)		

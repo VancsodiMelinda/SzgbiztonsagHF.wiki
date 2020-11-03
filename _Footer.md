@@ -435,6 +435,15 @@ Fuzzoláshoz az AFL-t használtuk és az Address Sanitizer bekapcsolásával for
 ```
 Work in progress
 ```
+## Unit testing
+A parser funkcionalitásának teszteléséhez unit teszteket alkalmaztunk, melyhez a Visual Studio szolgáltat framework-öt **Microsoft Unit Testing Framework for C++** néven. Ennek során a parsert és annak függvényeit is teszteltük. A teszteléshez az eredeti fájlokon túl azok módosított változatait is használtuk, ahol is az eredeti fájlokat különféle módokon szándékosan elrontottuk. Ezeket a módosításokat a fájlok hexadecimális formájában tettük, tekintve, hogy a Visual Studio lehetővé teszi bináris fájlok olvasását és szerkesztését hexadecimális formában, illetve a fájlokban előforduló ASCII kódokat is dekódolja. A parser számos hibakezeléssel rendelkezik, így tesztelni tudtuk, hogy a hibás fájlokra valóban a megfelelő hibaüzenetek dobódnak. A tesztesetek három nagyobb csoportba lettek osztva:
+- Az elsőben a három eredeti CAFF fájlt adjuk a parsernek, ahol az 1.caff és 2.caff fájlok esetén hibamentes lefutást, a 3.caff esetén pedig hibaüzenet dobását várjuk.
+- A következő csoportban a kód CAFF részében lévő hibakezelést és helyes funkcionalitást tesztelik.
+- Az utolsó csoportban pedig a CIFF-hez tartozó kódrészek helyességét hivatottak tesztelni.
+
+A unit tesztelés eredményét alább láthatjuk:
+
+![unit testing eredménye](https://github.com/VancsodiMelinda/SzgbiztonsagHF/blob/master/Images/unit%20tests%20result.PNG)
 
 # Implementáció és tesztelés	
  [Server side test](Server-side-test)		

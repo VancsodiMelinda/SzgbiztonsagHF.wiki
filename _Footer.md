@@ -430,11 +430,39 @@ A valgrind nem talált memory leak-eket a kódunkban, és minden olyan file desc
 
 ## AFL
 
-Fuzzoláshoz az AFL-t használtuk és az Address Sanitizer bekapcsolásával fordítottuk le az alkalmazásunkat, input fájlként pedig az összes kiadott és általunk készített teszt fájlt felhasználtuk.
+Fuzzoláshoz az AFL-t használtuk és az Address Sanitizer bekapcsolásával fordítottuk le az alkalmazásunkat, input fájlnak pedig egy saját gyártású caff fájlt használtunk; a pixelek és a hozzájuk tartozó méretadatok kivételével minden mező értékét a példafájlokból vettük. Azért volt szükséges készítenünk egy kisebb teszt fájlt, mert a megoldásunk túl lassú ahhoz, hogy több megabájtos fájlokkal efektíven fuzzolhassuk. Ekkora méretet mellesleg az AFL se enged az alapbeállítások mellett.
 
 ```
-Work in progress
+
+                     american fuzzy lop 2.57b (caff_parser)
+
+┌─ process timing ─────────────────────────────────────┬─ overall results ─────┐
+│        run time : 0 days, 0 hrs, 13 min, 13 sec      │  cycles done : 2      │
+│   last new path : 0 days, 0 hrs, 0 min, 41 sec       │  total paths : 110    │
+│ last uniq crash : 0 days, 0 hrs, 0 min, 56 sec       │ uniq crashes : 4      │
+│  last uniq hang : 0 days, 0 hrs, 12 min, 55 sec      │   uniq hangs : 2      │
+├─ cycle progress ────────────────────┬─ map coverage ─┴───────────────────────┤
+│  now processing : 25* (22.73%)      │    map density : 0.89% / 1.16%         │
+│ paths timed out : 1 (0.91%)         │ count coverage : 1.58 bits/tuple       │
+├─ stage progress ────────────────────┼─ findings in depth ────────────────────┤
+│  now trying : arith 8/8             │ favored paths : 36 (32.73%)            │
+│ stage execs : 2820/15.9k (17.76%)   │  new edges on : 44 (40.00%)            │
+│ total execs : 334k                  │ total crashes : 1183 (4 unique)        │
+│  exec speed : 47.82/sec (slow!)     │  total tmouts : 18.5k (17 unique)      │
+├─ fuzzing strategy yields ───────────┴───────────────┬─ path geometry ────────┤
+│   bit flips : 60/50.9k, 9/50.8k, 9/50.7k            │    levels : 6          │
+│  byte flips : 5/6357, 2/5050, 3/5220                │   pending : 63         │
+│ arithmetics : 0/7168, 0/6014, 0/4278                │  pend fav : 0          │
+│  known ints : 0/407, 0/1737, 0/2667                 │ own finds : 109        │
+│  dictionary : 0/0, 0/0, 0/500                       │  imported : n/a        │
+│       havoc : 22/22.0k, 0/0                         │ stability : 100.00%    │
+│        trim : 35.65%/2929, 21.38%                   ├────────────────────────┘
+^C────────────────────────────────────────────────────┘          [cpu000: 32%]
 ```
+
+2 hibát is találtunk az AFL segítségével, ezeket az 1ae530c28 és 0b0f4c5d3 commitok javítják. Az egyik esetben egy NULL pointer dereference hibát vétettünk, amikor nem ellenőriztük, hogy a frames vectornak létezik-e nulladik eleme, a második esetben pedig a width és height értékek voltak túl nagyok a ciff header-ben. Az AFL mellett az Address Sanitizer-t is használjuk, ami nem enged 0x10000000000 bájtnál nagyobb memóriát lefoglalni. Mivel a production kód nem az ASAN-nal lesz fordítva, ezért egy platformfüggetlen megoldást választottunk: ellenőrizzük, hogy egy adott típusú vector maximális méretét nem haladja-e meg a width vagy height. Az eredeti specifikációnak, miszerint támogatnunk kéne a 64 bites oldalméreteket, ez sem felel meg, ugyanis ennek implementálására kevés a 64 bites architektúra.
+Az AFL outputjában látható unique crach-ek mind az utóbb említett ASAN ellenőrzés eredményei, a 2 unique hang-et pedig nem tényleges megállás okozza, csupán hatalmas mennyiségű memória lefoglalása miatt tűnik halottnak a process.
+
 ## Unit testing
 A parser funkcionalitásának teszteléséhez unit teszteket alkalmaztunk, melyhez a Visual Studio szolgáltat framework-öt **Microsoft Unit Testing Framework for C++** néven. Ennek során a parsert és annak függvényeit is teszteltük. A teszteléshez az eredeti fájlokon túl azok módosított változatait is használtuk, ahol is az eredeti fájlokat különféle módokon szándékosan elrontottuk. Ezeket a módosításokat a fájlok hexadecimális formájában tettük, tekintve, hogy a Visual Studio lehetővé teszi bináris fájlok olvasását és szerkesztését hexadecimális formában, illetve a fájlokban előforduló ASCII kódokat is dekódolja. A parser számos hibakezeléssel rendelkezik, így tesztelni tudtuk, hogy a hibás fájlokra valóban a megfelelő hibaüzenetek dobódnak. A tesztesetek három nagyobb csoportba lettek osztva:
 - Az elsőben a három eredeti CAFF fájlt adjuk a parsernek, ahol az 1.caff és 2.caff fájlok esetén hibamentes lefutást, a 3.caff esetén pedig hibaüzenet dobását várjuk.

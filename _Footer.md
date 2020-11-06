@@ -437,31 +437,33 @@ Fuzzoláshoz az AFL-t használtuk és az Address Sanitizer bekapcsolásával for
                      american fuzzy lop 2.57b (caff_parser)
 
 ┌─ process timing ─────────────────────────────────────┬─ overall results ─────┐
-│        run time : 0 days, 0 hrs, 13 min, 13 sec      │  cycles done : 2      │
-│   last new path : 0 days, 0 hrs, 0 min, 41 sec       │  total paths : 110    │
-│ last uniq crash : 0 days, 0 hrs, 0 min, 56 sec       │ uniq crashes : 4      │
-│  last uniq hang : 0 days, 0 hrs, 12 min, 55 sec      │   uniq hangs : 2      │
+│        run time : 0 days, 0 hrs, 15 min, 5 sec       │  cycles done : 3      │
+│   last new path : 0 days, 0 hrs, 1 min, 3 sec        │  total paths : 110    │
+│ last uniq crash : none seen yet                      │ uniq crashes : 0      │
+│  last uniq hang : 0 days, 0 hrs, 14 min, 32 sec      │   uniq hangs : 2      │
 ├─ cycle progress ────────────────────┬─ map coverage ─┴───────────────────────┤
-│  now processing : 25* (22.73%)      │    map density : 0.89% / 1.16%         │
-│ paths timed out : 1 (0.91%)         │ count coverage : 1.58 bits/tuple       │
+│  now processing : 62* (56.36%)      │    map density : 0.49% / 1.03%         │
+│ paths timed out : 4 (3.64%)         │ count coverage : 1.58 bits/tuple       │
 ├─ stage progress ────────────────────┼─ findings in depth ────────────────────┤
-│  now trying : arith 8/8             │ favored paths : 36 (32.73%)            │
-│ stage execs : 2820/15.9k (17.76%)   │  new edges on : 44 (40.00%)            │
-│ total execs : 334k                  │ total crashes : 1183 (4 unique)        │
-│  exec speed : 47.82/sec (slow!)     │  total tmouts : 18.5k (17 unique)      │
+│  now trying : bitflip 4/1           │ favored paths : 28 (25.45%)            │
+│ stage execs : 390/1533 (25.44%)     │  new edges on : 30 (27.27%)            │
+│ total execs : 420k                  │ total crashes : 0 (0 unique)           │
+│  exec speed : 47.62/sec (slow!)     │  total tmouts : 22.4k (5 unique)       │
 ├─ fuzzing strategy yields ───────────┴───────────────┬─ path geometry ────────┤
-│   bit flips : 60/50.9k, 9/50.8k, 9/50.7k            │    levels : 6          │
-│  byte flips : 5/6357, 2/5050, 3/5220                │   pending : 63         │
-│ arithmetics : 0/7168, 0/6014, 0/4278                │  pend fav : 0          │
-│  known ints : 0/407, 0/1737, 0/2667                 │ own finds : 109        │
-│  dictionary : 0/0, 0/0, 0/500                       │  imported : n/a        │
-│       havoc : 22/22.0k, 0/0                         │ stability : 100.00%    │
-│        trim : 35.65%/2929, 21.38%                   ├────────────────────────┘
-^C────────────────────────────────────────────────────┘          [cpu000: 32%]
-```
+│   bit flips : 51/60.8k, 3/60.7k, 10/59.1k           │    levels : 7          │
+│  byte flips : 6/7403, 1/6116, 10/6246               │   pending : 53         │
+│ arithmetics : 0/8567, 0/7303, 0/5204                │  pend fav : 0          │
+│  known ints : 0/484, 0/2063, 0/3270                 │ own finds : 109        │
+│  dictionary : 0/0, 0/0, 0/627                       │  imported : n/a        │
+│       havoc : 22/48.8k, 0/0                         │ stability : 100.00%    │
+│        trim : 37.11%/3534, 17.90%                   ├────────────────────────┘
+^C────────────────────────────────────────────────────┘          [cpu000: 27%]
+
++++ Testing aborted by user +++
+[+] We're done here. Have a nice day!```
 
 2 hibát is találtunk az AFL segítségével, ezeket az 1ae530c28 és 0b0f4c5d3 commitok javítják. Az egyik esetben egy NULL pointer dereference hibát vétettünk, amikor nem ellenőriztük, hogy a frames vectornak létezik-e nulladik eleme, a második esetben pedig a width és height értékek voltak túl nagyok a ciff header-ben. Az AFL mellett az Address Sanitizer-t is használjuk, ami nem enged 0x10000000000 bájtnál nagyobb memóriát lefoglalni. Mivel a production kód nem az ASAN-nal lesz fordítva, ezért egy platformfüggetlen megoldást választottunk: ellenőrizzük, hogy egy adott típusú vector maximális méretét nem haladja-e meg a width vagy height. Az eredeti specifikációnak, miszerint támogatnunk kéne a 64 bites oldalméreteket, ez sem felel meg, ugyanis ennek implementálására kevés a 64 bites architektúra.
-Az AFL outputjában látható unique crach-ek mind az utóbb említett ASAN ellenőrzés eredményei, a 2 unique hang-et pedig nem tényleges megállás okozza, csupán hatalmas mennyiségű memória lefoglalása miatt tűnik halottnak a process.
+Az AFL outputjában látható 2 unique hang-et nem tényleges megállás okozza, csupán hatalmas mennyiségű memória lefoglalása miatt tűnik halottnak a process.
 
 ## Unit testing
 A parser funkcionalitásának teszteléséhez unit teszteket alkalmaztunk, melyhez a Visual Studio szolgáltat framework-öt **Microsoft Unit Testing Framework for C++** néven. Ennek során a parsert és annak függvényeit is teszteltük. A teszteléshez az eredeti fájlokon túl azok módosított változatait is használtuk, ahol is az eredeti fájlokat különféle módokon szándékosan elrontottuk. Ezeket a módosításokat a fájlok hexadecimális formájában tettük, tekintve, hogy a Visual Studio lehetővé teszi bináris fájlok olvasását és szerkesztését hexadecimális formában, illetve a fájlokban előforduló ASCII kódokat is dekódolja. A parser számos hibakezeléssel rendelkezik, így tesztelni tudtuk, hogy a hibás fájlokra valóban a megfelelő hibaüzenetek dobódnak. A tesztesetek három nagyobb csoportba lettek osztva:

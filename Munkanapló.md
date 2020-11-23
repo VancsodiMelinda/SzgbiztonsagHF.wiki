@@ -1,1 +1,0 @@
-2020.09.26 10:00-12:00 A feladat átbeszélése, a funkcionális és biztonsági követelmények összeírás
